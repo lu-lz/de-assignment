@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+    catalog: workspace
+    schema: raw
+    description: Validated banking transactions and quarantined records produced by Task 1.
+    tables:
+      - name: transactions
+        description: Records that passed schema validation, business rules, and dedup.
+      - name: transactions_quarantine
+        description: Records routed away from the clean table (invalid or duplicate).

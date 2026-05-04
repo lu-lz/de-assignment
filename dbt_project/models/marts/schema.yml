@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: daily_account_summary
+    description: >
+      One row per (account_id, transaction_date) summarising completed
+      transactions for that account-day.
+    columns:
+      - name: account_id
+        description: Account identifier.
+        tests:
+          - not_null
+      - name: transaction_date
+        description: Calendar date (UTC) the transactions occurred on.
+        tests:
+          - not_null
+      - name: total_debit_amount
+        description: Sum of debit amounts for completed transactions that day.
+        tests:
+          - not_null
+      - name: total_credit_amount
+        description: Sum of credit amounts for completed transactions that day.
+        tests:
+          - not_null
+      - name: net_amount
+        description: total_credit_amount - total_debit_amount.
+        tests:
+          - not_null
+      - name: transaction_count
+        description: Count of completed transactions for the account-day.
+        tests:
+          - not_null
+      - name: distinct_merchants
+        description: Number of distinct merchant_name values for the day.
+        tests:
+          - not_null
+      - name: top_category
+        description: merchant_category with the highest total spend that day.
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - e-commerce
+                  - travel
+                  - food_and_beverage
+                  - groceries
+                  - electronics
+                  - retail
+                  - entertainment
+                  - health
+                  - transportation
+                  - home_and_garden
+                  - payroll
+                  - transfer
+      - name: currencies
+        description: Comma-separated, sorted list of distinct currencies used.
+      - name: updated_at
+        description: Timestamp this row was last computed (UTC).
+        tests:
+          - not_null

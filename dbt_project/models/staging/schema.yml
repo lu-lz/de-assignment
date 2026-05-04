@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    columns:
+      - name: transaction_id
+        description: primary key (TXN-NNNN).
+        tests:
+          - not_null
+          - unique
+      - name: account_id
+        tests:
+          - not_null
+      - name: transaction_date
+        description: UTC timestamp of the transaction.
+        tests:
+          - not_null
+      - name: amount
+        description: Transaction amount in `currency`.
+        tests:
+          - not_null
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['completed', 'pending', 'failed', 'reversed']
+      - name: transaction_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['debit', 'credit']
